@@ -126,8 +126,10 @@ const getPortFromUrl = (): number => {
  *
  * Quickstart mode (Docker):
  *   - Inside the container the app binds to 0.0.0.0.
- *   - On the host, Docker's `-p 3000:3000` maps to 0.0.0.0 by default,
- *     making the app accessible from LAN IPs.
+ *   - On the host, the documented quickstart command publishes ports as
+ *     `-p 127.0.0.1:3000:3000`, so by default the app is only reachable
+ *     from the host. Users can drop the `127.0.0.1:` prefix to expose it
+ *     on the LAN.
  *   - Quickstart is designed for quick evaluation, so all origins are
  *     accepted without checks. It's ok if someone will decide to
  *     access Archestra from the mobile phone.
